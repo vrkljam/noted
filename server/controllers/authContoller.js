@@ -2,8 +2,12 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-// JWT Secret Key (Fallback if not in your .env file)
-const JWT_SECRET = process.env.JWT_SECRET || "noted_super_secret_key_123";
+// JWT Secret Key
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET is not configured");
+}
 
 // REGISTER A NEW USER
 const registerUser = async (req, res) => {
@@ -38,7 +42,12 @@ const registerUser = async (req, res) => {
 
     res.status(201).json({ token, username: user.username });
   } catch (error) {
-    setError(err.response?.data?.message || err.message || "Unknown Error");
+    console.error("Registration error:", error);
+
+    res.status(500).json({
+      message: "Server error during registration",
+    });
+    // setError(err.response?.data?.message || err.message || "Unknown Error");
     // res.status(500).json({ message: error.message });
   }
 };

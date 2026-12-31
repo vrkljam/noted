@@ -36,16 +36,21 @@ const createTodo = async (req, res) => {
 // UPDATE TODO
 const updateTodo = async (req, res) => {
   try {
-    const updatedTodo = await Todo.findByIdAndUpdate(
-      req.params.id,
-
+    const updatedTodo = await Todo.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        user: req.user.userId,
+      },
       {
         text: req.body.text,
         completed: req.body.completed,
       },
-
       { returnDocument: "after" },
     );
+
+    if (!updatedTodo) {
+      return res.status(404).json({ message: "Todo not found" });
+    }
 
     res.json(updatedTodo);
   } catch (error) {
@@ -58,7 +63,14 @@ const updateTodo = async (req, res) => {
 // DELETE TODO
 const deleteTodo = async (req, res) => {
   try {
-    await Todo.findByIdAndDelete(req.params.id);
+    const deletedTodo = await Todo.findOneAndDelete({
+      _id: req.params.id,
+      user: req.user.userId,
+    });
+
+    if (!deletedTodo) {
+      return res.status(404).json({ message: "Todo not found" });
+    }
 
     res.json({
       message: "Todo deleted",
