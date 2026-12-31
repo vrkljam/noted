@@ -12,3 +12,5 @@ const connectDB = async () => {
 };
 
 module.exports = connectDB;
+
+// https://noted-backend-8xq1.onrender.com

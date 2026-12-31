@@ -13,3 +13,5 @@ client/node_modules/
 # Ignore build production folders (if applicable)
 client/dist/
 client/build/
+
+readmemv.md

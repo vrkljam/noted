@@ -1,16 +1,115 @@
-# React + Vite
+# Noted! 📝
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### A little organization, a little personality.
 
-Currently, two official plugins are available:
+Noted! is a full-stack, notebook-inspired task management application that brings the familiar experience of writing tasks in a traditional notebook into a modern digital workspace. Users can create, edit, organize, and track their daily tasks through a personalized interface featuring handwritten typography, lined-paper styling, and customizable light and dark themes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with React, Node.js, Express, and MongoDB, Noted! combines an interactive frontend with a RESTful API, JWT authentication, and role-based administrative functionality.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Personal Task Management
 
-## Expanding the ESLint configuration
+- Create new tasks.
+- Edit existing tasks directly within the task list.
+- Delete tasks.
+- Mark tasks as completed or incomplete.
+- Tasks are stored persistently in MongoDB.
+- Each user's tasks are associated with their individual account.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### User Authentication
+
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected API routes.
+- Persistent login sessions using browser local storage.
+- Automatic authentication token attachment through Axios interceptors.
+
+### Visual Design & User Experience
+
+- Notebook-inspired interface with lined paper and a red margin.
+- Handwritten typography using Caveat and Patrick Hand fonts.
+- Marble-textured background.
+- Custom-designed checkboxes and task completion animations.
+- Interactive hover effects and subtle rotations.
+- Responsive layouts for different screen sizes.
+- Customizable light and dark themes.
+
+## 🛠️ Technologies Used
+
+### Frontend
+
+- React 19
+- JavaScript (ES Modules)
+- Vite
+- Bootstrap 5
+- Axios
+- CSS3
+
+### Backend
+
+- Node.js
+- Express 5
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcryptjs
+- CORS
+- dotenv
+
+### Development Tools
+
+- ESLint
+- Nodemon
+- Git and GitHub
+
+## 🏗️ Application Architecture
+
+Noted! uses a client-server architecture with a React frontend communicating with a Node.js and Express backend through RESTful API endpoints.
+
+### Frontend
+
+- React components manage the user interface and application state.
+- React Context API manages authentication state.
+- Axios handles communication with the backend.
+- CSS custom properties support theme switching and visual consistency.
+
+### Backend
+
+- Express organizes API routes.
+- Controllers handle application logic.
+- JWT middleware verifies authenticated requests.
+- Role-based middleware restricts administrative endpoints.
+- Mongoose manages database models and MongoDB interactions.
+
+### Database
+
+- MongoDB stores user accounts and task data.
+- Each task references its associated user.
+- User passwords are stored as bcrypt hashes rather than plaintext.
+
+### 4. Create an Account
+
+Open the application in your browser and register a new account.
+
+Your account will initially receive the standard user role.
+
+## 💡 What I Learned
+
+Developing Noted! provided an opportunity to build and connect a full-stack application while exploring both backend functionality and frontend design.
+
+Key areas of development included:
+
+- Building a RESTful API with Express and MongoDB.
+- Implementing JWT authentication and password hashing.
+- Managing authentication state with React Context.
+- Creating protected routes and role-based authorization.
+- Connecting frontend components to backend endpoints using Axios.
+- Designing a responsive interface with custom CSS.
+- Implementing interactive light and dark themes.
+- Organizing application logic into reusable components, controllers, models, and middleware.
+
+---
+
+**Noted! — Because sometimes the best ideas start with putting pen to paper.** 📝
